@@ -1,11 +1,15 @@
 
 @import "tailwindcss";
 
+/* =================================
+   ROOT SETTINGS
+================================= */
+
 :root {
   --background: #090B1A;
   --foreground: #F7F5FF;
 
-  /* Team Alpha colour tokens */
+  /* Student Galaxy colour tokens */
   --color-text-primary: #F7F5FF;
   --color-text-secondary: #C5CDE9;
 
@@ -15,14 +19,22 @@
   --color-success: #B5F4D5;
   --color-gold: #FFDA86;
 
-  --font-primary: var(--font-poppins), sans-serif;--font-primary: var(--font-poppins), sans-serif;
+  --font-primary: var(--font-poppins), sans-serif;
 }
+
+/* =================================
+   TAILWIND THEME
+================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-primary);
 }
+
+/* =================================
+   GLOBAL STYLES
+================================= */
 
 * {
   box-sizing: border-box;
@@ -38,4 +50,84 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-primary);
+}
+
+/* =================================
+   TEAM ALPHA SHARED UI THEMES
+================================= */
+
+/* Student Galaxy Theme */
+
+.ui-theme-student {
+  --button-primary-bg: #A8F1FF;
+  --button-primary-text: #10152B;
+  --button-primary-hover: #DEC9FF;
+
+  --button-secondary-bg: transparent;
+  --button-secondary-text: #F7F5FF;
+  --button-secondary-border: #DEC9FF;
+
+  --card-bg: #171A35;
+  --card-text: #F7F5FF;
+  --card-description: #C5CDE9;
+  --card-border: #DEC9FF;
+}
+
+/* Teacher Light Premium Theme */
+
+.ui-theme-teacher {
+  --button-primary-bg: #287F7A;
+  --button-primary-text: #FFFFFF;
+  --button-primary-hover: #206B67;
+
+  --button-secondary-bg: #F5F1E8;
+  --button-secondary-text: #172B3A;
+  --button-secondary-border: #D8D0C1;
+
+  --card-bg: #FFFFFF;
+  --card-text: #172B3A;
+  --card-description: #64717D;
+  --card-border: #E5E0D7;
+}
+
+/* =================================
+   SHARED BUTTON STYLES
+================================= */
+
+.common-button--primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.common-button--primary:hover:not(:disabled) {
+  background-color: var(--button-primary-hover);
+}
+
+.common-button--secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: 2px solid var(--button-secondary-border);
+}
+
+.common-button--secondary:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.common-button:focus-visible {
+  outline: 2px solid var(--button-primary-bg);
+  outline-offset: 4px;
+}
+
+/* =================================
+   SHARED CARD STYLES
+================================= */
+
+.common-card {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  border-color: var(--card-border);
+}
+
+.common-card__description {
+  color: var(--card-description);
 }
